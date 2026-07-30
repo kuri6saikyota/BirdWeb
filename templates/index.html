@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+<meta charset="UTF-8">
+<title>日本の野鳥　英名・学名検索</title>
+</head>
+
+
+<body>
+
+<h1>日本の野鳥　英名・学名検索</h1>
+
+
+<form method="POST">
+
+<input 
+type="text"
+name="bird"
+placeholder="和名を入力">
+
+<button>
+検索
+</button>
+
+</form>
+
+
+{% if result %}
+
+<hr>
+
+{% if result == "見つかりませんでした" %}
+
+<p>
+{{ result }}
+</p>
+
+{% else %}
+
+<h2>{{ result["和名"] }}</h2>
+
+<p>
+英名：
+{{ result["英名"] }}
+</p>
+
+<p>
+学名：
+{{ result["学名"] }}
+</p>
+
+{% endif %}
+
+{% endif %}
+
+
+</body>
+
+</html>
