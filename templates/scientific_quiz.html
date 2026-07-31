@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>学名クイズ</title>
+
+</head>
+
+
+<body>
+
+
+<h1>
+学名 → 和名クイズ
+</h1>
+
+
+<h2>
+問題 {{ number }} / 10
+</h2>
+
+
+<h3>
+{{ question["学名"] }}
+</h3>
+
+
+
+{% if answered %}
+
+
+<h2>
+{{ result }}
+</h2>
+
+
+<p>
+正しい答え：
+{{ correct_answer }}
+</p>
+
+
+<a href="/quiz/scientific/play?next=1">
+
+<button>
+次の問題
+</button>
+
+</a>
+
+
+
+{% else %}
+
+
+
+<form method="POST">
+
+
+<input
+type="text"
+name="answer"
+placeholder="和名を入力">
+
+
+<button>
+回答
+</button>
+
+
+</form>
+
+
+
+{% endif %}
+
+
+
+</body>
+
+</html>

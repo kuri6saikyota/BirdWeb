@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>結果</title>
+
+</head>
+
+
+<body>
+
+
+<h1>
+結果
+</h1>
+
+
+<h2>
+
+{{ score }} / 10 問正解！
+
+</h2>
+
+
+<hr>
+
+
+<h2>
+回答一覧
+</h2>
+
+
+{% for answer in answers %}
+
+
+<hr>
+
+
+<h3>
+{{ loop.index }}問目
+</h3>
+
+
+<p>
+問題：
+{{ answer["問題"] }}
+</p>
+
+
+<p>
+あなたの答え：
+{{ answer["あなたの答え"] }}
+</p>
+
+
+<p>
+正解：
+{{ answer["正解"] }}
+</p>
+
+
+<p>
+結果：
+{{ answer["結果"] }}
+</p>
+
+
+{% endfor %}
+
+
+<br>
+
+
+<a href="/">
+ホームへ戻る
+</a>
+
+
+</body>
+
+</html>
